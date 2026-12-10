@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Pipeline | CSV to SQLite</title>
+<meta name="description" content="Watch a Python data pipeline validate orders, skip duplicates and report sales with SQLite.">
+<link href="style.css" rel="stylesheet">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<header><p class="eyebrow">PYTHON / SQLITE</p><h1>From messy orders to reliable totals.</h1>
+<p class="intro">Import a CSV, isolate bad rows, and see what happens when the same file is imported twice. The real Python pipeline runs in this tab.</p>
+<a href="https://github.com/SathvikBhaskar/sales-csv-sqlite">View source on GitHub</a></header>
+<section class="card" aria-labelledby="import-title">
+<p class="eyebrow">01 / INPUT</p><h2 id="import-title">Import a batch</h2>
+<p>The sample includes a duplicate ID and two invalid rows. Run it twice to see why revenue doesn't double.</p>
+<div class="actions"><button id="sample">Import sample</button><button id="reset" class="secondary" disabled>Reset database</button></div>
+<details><summary>Use your own CSV</summary><p id="file-help">Use order_id, date, product, amount as headers. Maximum 512 KB. The file is read locally and is never sent to a server.</p>
+<label for="csv">Choose CSV file</label> <input id="csv" type="file" accept=".csv,text/csv" aria-describedby="file-help">
+</details>
+<p class="status" id="status" role="status">Ready. The first import loads Python and SQLite.</p>
+<noscript>Enable JavaScript to run the demo.</noscript>
+</section>
+<section class="card" aria-labelledby="results-title">
+<p class="eyebrow">02 / OUTPUT</p><h2 id="results-title">Latest import</h2>
+<div class="stats">
+<div>Inserted<strong id="inserted">–</strong></div><div>Duplicate IDs<strong id="duplicates">–</strong></div><div>Rejected<strong id="rejected">–</strong></div>
+</div>
+<ul id="errors" aria-label="Rejected rows" hidden></ul>
+<div class="reports">
+<table><caption>Daily revenue</caption><thead><tr><th scope="col">Date</th><th scope="col">Revenue</th></tr></thead><tbody id="daily"><tr><td colspan="2">No data yet.</td></tr></tbody></table>
+<table><caption>Top products by revenue</caption><thead><tr><th scope="col">Product</th><th scope="col">Revenue</th></tr></thead><tbody id="products"><tr><td colspan="2">No data yet.</td></tr></tbody></table>
+</div>
+</section>
+<footer>Fictional sample orders. The demo database lives in this tab and clears on refresh.</footer>
+</main>
+</body>
+</html>
